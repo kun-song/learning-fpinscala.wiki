@@ -1,1 +1,1 @@
-* implicit class
+implicit class
