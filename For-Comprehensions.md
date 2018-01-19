@@ -1,6 +1,6 @@
 ### 基本用法
 
-`for` 表达式是 `sequence comprehensions` 的语法糖，其语法格式如下：
+`for` 表达式是 `sequence comprehensions` 的语法糖，语法格式如下：
 
 ```scala
 for (enumerators) yield e
@@ -13,7 +13,7 @@ for (enumerators) yield e
 
 * 返回类型为 `List[E]`，其中 `E` 为 `e` 的类型
 
-下面的函数 `f` 计算 *0 - n-1* 之间，和为 v 的所有数字组合：
+下面的函数 `f` 计算 [0, n-1] 之间，和为 v 的所有数字组合：
 
 ```scala
 def f(n: Int, v: Int): IndexedSeq[(Int, Int)] =
@@ -29,7 +29,7 @@ f(100, 20) foreach {
 
 * `if i + j == v && i <= j` 称为 `guard`，过滤作用
 
-**注意**，若只关心 `for` 表达式的副作用，不需要返回值时，可以省略 `yield`，此时 `for` 表达式返回类型为 `Unit`：
+**注意**，若只关心 `for` 表达式的副作用，不需要返回值，则可省略 `yield`，此时 `for` 表达式返回类型为 `Unit`：
 
 ```scala
 def f(n: Int, v: Int): Unit =
