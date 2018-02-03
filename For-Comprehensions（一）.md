@@ -7,11 +7,17 @@ for (enumerators) yield e
 ```
 
 * `enumerators` 是以 `,` 分隔的 `enumerator` 列表，`enumerator` 有两种类型：
-  + `generator`
+  + `generator`（包含 `<-`）
   + `filter`
 
 
 * 返回类型为 `List[E]`，其中 `E` 为 `e` 的类型
+
+`for` 解析执行过程：
+
+1. 遍历 `generator` 中的所有元素
+2. 对于 `generator` 中的每个元素，调用 `yield` 表达式
+3. 将所有 `yield` 表达式结果以 `List` 类型返回
 
 下面的函数 `f` 计算 [0, n-1] 之间，和为 v 的所有数字组合：
 
