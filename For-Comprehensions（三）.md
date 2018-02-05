@@ -31,4 +31,14 @@ for {
 
 这里，`for` 明显比 `flatMap` + `map` 清晰很多。
 
+### 中间结果
 
+`for` 解析中可以插入中间结果：
+
+```scala
+for {
+  i ← 1 :: 2 :: Nil
+  square = i * i
+} yield square * i
+```
+* 每次迭代，都会计算 `square`，即 `square` 会分别变成 1, 4 等；
